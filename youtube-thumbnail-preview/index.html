@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Thumbnail Previewer (Desktop &amp; Mobile, Light &amp; Dark) — ThumbSafe</title>
+  <meta name="description" content="Preview your YouTube thumbnail and video title in realistic Desktop and Mobile feeds across Light and Dark mode. 100% local in your browser.">
+  <link rel="canonical" href="https://rainbowshine522.github.io/thumbsafe/youtube-thumbnail-preview/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube Thumbnail Previewer (Desktop &amp; Mobile, Light &amp; Dark) — ThumbSafe">
+  <meta property="og:description" content="Preview your YouTube thumbnail and video title in realistic Desktop and Mobile feeds across Light and Dark mode. 100% local in your browser.">
+  <meta property="og:url" content="https://rainbowshine522.github.io/thumbsafe/youtube-thumbnail-preview/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouTube Thumbnail Previewer (Desktop &amp; Mobile, Light &amp; Dark) — ThumbSafe">
+  <meta name="twitter:description" content="Preview your YouTube thumbnail and video title in realistic Desktop and Mobile feeds across Light and Dark mode. 100% local in your browser.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ef4444'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='15'%3ETS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ThumbSafe", "url": "https://rainbowshine522.github.io/thumbsafe/youtube-thumbnail-preview/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (Web Browser)", "description": "Preview your YouTube thumbnail and video title in realistic Desktop and Mobile feeds across Light and Dark mode. 100% local in your browser.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["YouTube Desktop and Mobile Light/Dark Thumbnail Preview", "TikTok, YouTube Shorts, and Instagram Reels 9:16 Safe-Zone Checker", "X (Twitter) 16:9 and 4:5 Timeline Image Preview", "100% Client-Side Canvas Processing with Zero Server Uploads", "HD Light vs Dark Comparison PNG Export"]}</script>
+</head>
+<body data-default-mode="youtube" data-default-sz="tiktok">
+
+<div class="privacy-bar">
+  <span class="privacy-dot" aria-hidden="true"></span>
+  <span data-i18n="privacy_bar">100% Local in Your Browser · Zero Uploads · Files Never Leave Your Device</span>
+</div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark">TS</span>
+      <span>ThumbSafe</span>
+    </a>
+    <nav class="route-nav" aria-label="Primary"><a href="../" class="" data-i18n="nav_home">Studio</a><a href="../youtube-thumbnail-preview/" class="active" data-i18n="nav_yt">YouTube Preview</a><a href="../tiktok-safe-zone/" class="" data-i18n="nav_tt">TikTok Safe Zone</a><a href="../shorts-safe-zone/" class="" data-i18n="nav_sh">Shorts Safe Zone</a><a href="../x-image-preview/" class="" data-i18n="nav_x">X Timeline</a></nav>
+    <div class="header-actions">
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="pt">PT</option>
+        <option value="de">DE</option>
+      </select>
+      <button id="page-theme-btn" type="button" class="icon-btn">☾ Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section class="hero-head">
+    <div>
+      <h1>YouTube Thumbnail Preview — Desktop, Mobile, Light &amp; Dark Mode</h1>
+      <p class="hero-sub">Drop your 16:9 thumbnail into a realistic 6-card YouTube Home feed to spot bottom-right timestamp overlaps and mobile title truncation before publishing.</p>
+    </div>
+    <div class="trust-pills">
+      <span class="trust-pill" data-i18n="pill_local">0 KB Uploaded</span>
+      <span class="trust-pill" data-i18n="pill_free">No Login Required</span>
+      <span class="trust-pill" data-i18n="pill_instant">Instant HD Export</span>
+    </div>
+  </section>
+
+  <div class="mode-tabs" role="tablist" aria-label="Preview modes">
+    <button type="button" class="mode-tab" data-mode="youtube" data-i18n="tab_yt">YouTube Home Feed</button>
+    <button type="button" class="mode-tab" data-mode="safezone" data-i18n="tab_sz">TikTok / Shorts / Reels Safe Zone</button>
+    <button type="button" class="mode-tab" data-mode="x" data-i18n="tab_x">X (Twitter) Timeline</button>
+  </div>
+
+  <section class="workspace">
+    <aside class="panel">
+      <h2 class="panel-title" data-i18n="controls_title">Thumbnail &amp; Metadata</h2>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button">
+        <strong data-i18n="drop_strong">Drop your thumbnail or vertical frame here</strong>
+        <span data-i18n="drop_sub">Click to pick PNG / JPG / WebP — processed locally in memory</span>
+        <input id="file-input" type="file" accept="image/*" hidden>
+      </div>
+      <div class="sample-row">
+        <button id="btn-sample-yt" type="button" class="btn-chip" data-i18n="sample_yt">Load 16:9 Sample</button>
+        <button id="btn-sample-v" type="button" class="btn-chip" data-i18n="sample_v">Load 9:16 Sample</button>
+      </div>
+      <div class="field">
+        <label for="inp-title" data-i18n="lbl_title">Video Title / Post Copy</label>
+        <textarea id="inp-title" rows="2"></textarea>
+      </div>
+      <div class="field">
+        <label for="inp-channel" data-i18n="lbl_channel">Channel / Handle</label>
+        <input id="inp-channel" type="text">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="inp-duration" data-i18n="lbl_duration">Duration Badge</label>
+          <input id="inp-duration" type="text">
+        </div>
+        <div class="field">
+          <label for="inp-views" data-i18n="lbl_views">Views &amp; Age</label>
+          <input id="inp-views" type="text">
+        </div>
+      </div>
+      <div class="field">
+        <label for="inp-opacity" data-i18n="lbl_overlay">Safe-Zone Overlay Opacity</label>
+        <input id="inp-opacity" type="range" min="0.2" max="1" step="0.05" value="0.9" style="width:100%">
+      </div>
+      <button id="btn-export" type="button" class="btn-primary" data-i18n="btn_export">Export HD Light + Dark Comparison PNG</button>
+      <div id="audit-box" class="audit-box" aria-live="polite"></div>
+    </aside>
+
+    <section class="panel" id="stage-mount" aria-label="Live preview stage"></section>
+  </section>
+
+  <section class="seo-section">
+    <article class="seo-card">
+      <h2 data-i18n="seo_1_h">Catch Clashes Before You Publish</h2>
+      <p data-i18n="seo_1_p">Preview your thumbnail side-by-side with realistic competitor cards in both Light and Dark mode before wasting your first-hour CTR.</p>
+    </article>
+    <article class="seo-card">
+      <h2 data-i18n="seo_2_h">Pixel-Accurate 9:16 Safe Zones</h2>
+      <p data-i18n="seo_2_p">Stop losing viewers to blocked captions on TikTok, YouTube Shorts, and Instagram Reels. Verify every overlay margin in seconds.</p>
+    </article>
+    <article class="seo-card">
+      <h2 data-i18n="seo_3_h">100% Client-Side Privacy Architecture</h2>
+      <p data-i18n="seo_3_p">ThumbSafe runs purely on HTML5 Canvas inside your browser. Unreleased client thumbnails and drafts never touch any server.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span data-i18n="footer_copy">ThumbSafe — 100% Local Creator Preview Studio.</span>
+    <div class="footer-links">
+      <a href="../privacy/" data-i18n="footer_privacy">Privacy Policy</a>
+      <a href="../terms/" data-i18n="footer_terms">Terms of Service</a>
+      <a href="../refund/" data-i18n="footer_refund">Refund Policy</a>
+      <a href="../contact/" data-i18n="footer_contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/i18n.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
